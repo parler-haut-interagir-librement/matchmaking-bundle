@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1e63161c7e4a627a8d4483521c139721d32db89f785253b4141d394f2eb686c4 -->
+<!-- phil-dev source-sha256=13e294c496778a20c0e1bdf4ab7d2a6cb4e184669417a6a68c9285d600988361 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,13 @@
 Tous les changements notables de `phil/matchmaking-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-22
+
+### Corrigé
+
+- Un code de contact dure le temps prévu autour d'un changement d'heure, quand l'horloge est dans un fuseau qui en a
+  un : l'écart était d'une heure.
 
 ## 0.1.1-alpha - 2026-12-16
 
