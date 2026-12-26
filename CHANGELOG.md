@@ -6,6 +6,29 @@ All notable changes to `phil/matchmaking-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-26
+
+### Security
+
+- Requires `phil/listings` 0.2: with `moderation: before_publication`, a search edited once expired goes back to the
+  moderators. With 0.1, which is no longer accepted, extending it showed the new text without a moderator reading it.
+- A response, a search or an exchange of contacts given an identifier already taken no longer replaces the one that has
+  it, even another member's, two requests at the same instant included. `Matchmaking::respond()` throws
+  `ResponseRefused` with `identifier_taken`; `Matchmaking::draft()` and `ContactCards::exchange()` throw the new
+  `IdentifierTaken`.
+
+### Changed
+
+- **Breaking:** `PartnerListings` and `ContactExchanges` gain `add()`, as `ResponseStore` of `phil/listings` does: it
+  writes a new entry unless its identifier is taken, in one step, and answers whether it did. Add it to your stores when
+  `store` is `service`; the `doctrine` and `memory` stores have it, and no table changes.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Fixed
+
+- Two scans of the same pair at the same instant give back the same exchange, and `ContactsExchanged` is dispatched
+  once.
+
 ## 0.1.2-alpha - 2026-12-22
 
 ### Fixed

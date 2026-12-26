@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=13e294c496778a20c0e1bdf4ab7d2a6cb4e184669417a6a68c9285d600988361 -->
+<!-- phil-dev source-sha256=bf302b4a185692b11a866eb43f73592712bcdc92e0a90a1defcff7b9bdd3dcc8 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,29 @@
 Tous les changements notables de `phil/matchmaking-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-26
+
+### Sécurité
+
+- Exige `phil/listings` 0.2 : avec `moderation: before_publication`, une recherche modifiée une fois expirée retourne aux
+  modérateurs. Avec 0.1, qui n'est plus accepté, la prolonger montrait le nouveau texte sans qu'un modérateur l'ait lu.
+- Une réponse, une recherche ou un échange de contacts qui reçoit un identifiant déjà pris ne remplace plus celui qui
+  l'a, même celui d'un autre membre, deux requêtes au même instant comprises. `Matchmaking::respond()` lance
+  `ResponseRefused` avec `identifier_taken` ; `Matchmaking::draft()` et `ContactCards::exchange()` lancent le nouveau
+  `IdentifierTaken`.
+
+### Modifié
+
+- **Rupture :** `PartnerListings` et `ContactExchanges` gagnent `add()`, comme `ResponseStore` de `phil/listings` : il
+  écrit une nouvelle entrée sauf si son identifiant est pris, en une seule étape, et dit s'il l'a fait. Ajoutez-le à vos
+  magasins quand `store` vaut `service` ; les magasins `doctrine` et `memory` l'ont, et aucune table ne change.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- Deux lectures de la même paire au même instant rendent le même échange, et `ContactsExchanged` est lancé une seule
+  fois.
 
 ## 0.1.2-alpha - 2026-12-22
 
