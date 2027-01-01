@@ -6,6 +6,13 @@ All notable changes to `phil/matchmaking-bundle` will be documented in this file
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2027-01-01
+
+### Security
+
+- Requires `phil/guardian-consent` 0.2.0-alpha: a refusal closes the older links that ask the same feature.
+  Earlier versions are no longer accepted.
+
 ## 0.2.0-alpha - 2026-12-26
 
 ### Security
